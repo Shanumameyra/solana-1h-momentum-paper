@@ -8,7 +8,7 @@
 // and punishes sitting fully invested through a falling tape, so this bot:
 //
 //   - scores every symbol by its trailing 12-bar log return, penalised by
-//     1% when the close sits below its 8-bar simple moving average (a
+//     1% when the close sits below its 6-bar simple moving average (a
 //     short-term downtrend fighting the 12-bar move);
 //   - rebalances every 8 bars into the top 4 symbols scoring above +0.5%,
 //     equal-sized, each capped at the 25% weight cap; symbols that fall out
@@ -29,7 +29,7 @@
 import { BPS, runBars, type BarsState, type BuyInput, type OrderInput, type SellInput } from './vendor/makefun-bars.ts';
 
 const LOOKBACK = 12; // bars of trailing return in the score
-const SMA_BARS = 8; // short trend filter window
+const SMA_BARS = 6; // short trend filter window
 const TREND_PENALTY = 0.01; // score penalty when close < SMA
 const TOP_N = 4; // most symbols held (4 x 25% cap = fully invested)
 const REBALANCE_EVERY = 8; // bars between rebalances

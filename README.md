@@ -14,7 +14,7 @@ window, long only, 25% max weight per symbol, and a prize only above the
 equal-weight buy-and-hold baseline:
 
 - Score each symbol by its trailing 12-bar log return, penalised 1% when the
-  close is below its 8-bar simple moving average.
+  close is below its 6-bar simple moving average.
 - Rebalance every 8 bars into the top 4 symbols scoring above +0.5%,
   equal-sized and capped at the weight cap. Symbols leaving the target are
   sold whole; when nothing clears the bar, the bot holds cash.
